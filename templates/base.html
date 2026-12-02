@@ -1,47 +1,48 @@
-<img src="{{ url_for('static', filename='images/batman-logo.png') }}" alt="Logo" width="100">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Activity 10 Flask Web App</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') 
-    }}">
+  <meta charset="UTF-8">
+  <title>{% block title %}Activity 10 Flask Web App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <header>
-        <img src="{{ url_for('static', filename='images/batman-logo.png') }}" alt="Logo">
+  <header>
+    <img src="{{ url_for('static', filename='images/batman-logo.png') }}" alt="Logo" width="100">
     <h1>Activity 10 Flask Web App</h1>
-</header>
-<nav>
+  </header>
+
+  <nav>
     <a href="{{ url_for('home') }}">Home</a>
     <a href="{{ url_for('about') }}">About</a>
     <a href="{{ url_for('contact') }}">Contact</a>
     {% if current_user.is_authenticated %}
-        <a href="{{ url_for('students') }}">Students</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
-        <p>Welcome, {{current_user.email}}!</p> 
+      <a href="{{ url_for('students') }}">Students</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+      <p>Welcome, {{ current_user.display_name or current_user.email }} ({{ current_user.role }})!</p>
     {% else %}
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
     {% endif %}
-</nav>
-<main> 
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for msg in messages %}
-                <p style="color: red;">{{ msg }}</p> 
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-    {% block content %}{% endblock %}
-    </main>
+  </nav>
 
-    <footer style="text-align:center; padding: 10px;">© 2026 Flask Activity
-        
-    </footer> 
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for msg in messages %}
+            <li style="color: red;">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer style="text-align: center; padding: 10px;">&copy; 2026 Flask Activity</footer>
 </body>
 </html>
-
-

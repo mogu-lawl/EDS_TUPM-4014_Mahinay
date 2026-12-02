@@ -3,7 +3,7 @@ from models import db, User
 
 with app.app_context():
     user = User.query.filter_by(
-        email="gracepenary@gmail.com"
+        email="danieljohnmahinay47@gmail.com"
     ).first()
  
     if user:
@@ -12,3 +12,4 @@ with app.app_context():
         print("SUCCESS: User is now an Admin!")
     else:
         print("User not found.")
+

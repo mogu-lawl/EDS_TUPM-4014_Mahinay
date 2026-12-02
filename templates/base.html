@@ -21,20 +21,27 @@
     {% if current_user.is_authenticated %}
         <a href="{{ url_for('students') }}">Students</a>
         <a href="{{ url_for('logout') }}">Logout</a>
+        <p>Welcome, {{current_user.email}}!</p> 
     {% else %}
         <a href="{{ url_for('login') }}">Login</a>
         <a href="{{ url_for('register') }}">Register</a>
     {% endif %}
 </nav>
-<main>
+<main> 
     {% with messages = get_flashed_messages() %}
         {% if messages %}
             {% for msg in messages %}
-                <p>{{ msg }}</p>
+                <p style="color: red;">{{ msg }}</p> 
             {% endfor %}
         {% endif %}
     {% endwith %}
     {% block content %}{% endblock %}
     </main>
+
+    <footer style="text-align:center; padding: 10px;">© 2026 Flask Activity
+        
+    </footer> 
 </body>
 </html>
+
+

@@ -7,16 +7,27 @@ body {
     padding: 0;
 }
 
+form div{
+    margin-bottom:10px;
+}
+
 nav {
     background-color: #44443B; /* Dark Gray */
     color: #EC7A1C; /* Vibrant Orange */
     padding: 10px;
 }
 
-nav a {
-    color: #EC7A1C; /* Vibrant Orange */
+nav a,
+nav a:visited {
+    color: #EC7A1C;
     text-decoration: none;
+}
+
+nav a:hover {
+    color: #ADD8E6; /* Vibrant Orange */
+    text-decoration: underline;
     margin-right: 10px;
+    margin-left: 10px;
 }
 
 header {
@@ -46,3 +57,4 @@ button {
 button:hover {
     background-color: #EC7A1C; /* Vibrant Orange */
 }
+

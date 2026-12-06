@@ -50,7 +50,7 @@ Open `http://127.0.0.1:5000`
 4. **Animations:** Use the timeline slider and playback controls (`Play`, `Pause`, frame step/loop options) inside each stacked animation on `/dashboard` (also available as standalone HTML outputs in your output directory).
 5. **Sign out:** Use the navigation bar to sign out; protected routes will require signing in again.
 
-Pipeline / standalone launcher outside VS Code: `run_ren03.bat` (or `.\.venv\Scripts\python.exe app.py`).
+.zip file link: https://drive.google.com/drive/folders/1fE4-eor0TMUnIfhuWLNIcAEd8c2LGkFm?usp=drive_link
 
 ## Outputs
 

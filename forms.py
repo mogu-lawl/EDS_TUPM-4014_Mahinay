@@ -1,34 +1,46 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField
-from wtforms.validators import InputRequired, Email, Length
+from wtforms import EmailField, PasswordField, SubmitField
+from wtforms.validators import DataRequired, Email, EqualTo, Length
+
 
 class RegisterForm(FlaskForm):
-    email = StringField('Email', description="Your school email address",validators=[InputRequired(), Email()])
-    password = PasswordField('Password', validators=[InputRequired(), 
-Length(min=4)])
-    submit = SubmitField('Register')
+    email = EmailField(
+        'Email Address',
+        validators=[
+            DataRequired(message='Email address is required.'),
+            Email(message='Please enter a valid email address.'),
+            Length(max=150),
+        ],
+    )
+    password = PasswordField(
+        'Password',
+        validators=[
+            DataRequired(message='Password is required.'),
+            Length(min=6, max=128, message='Password must be at least 6 characters long.'),
+        ],
+    )
+    confirm_password = PasswordField(
+        'Confirm Password',
+        validators=[
+            DataRequired(message='Please confirm your password.'),
+            EqualTo('password', message='Passwords must match.'),
+        ],
+    )
+    submit = SubmitField('Sign Up')
+
 
 class LoginForm(FlaskForm):
-    email = StringField('Email', description="Your school email address",validators=[InputRequired(), Email(), Length(max=50)])
-    password = PasswordField('Password', validators=[InputRequired()])
-    submit = SubmitField('Login')
-
-# ADMIN ONLY
-
-from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField
-from wtforms.validators import InputRequired, Email, Length
-
-class RegisterForm(FlaskForm):
-    email = StringField('Email', description="Your school email address", validators=
-[InputRequired(), Email(), Length(max=50)])
-    password = PasswordField('Password', description="Choose a strong password",
-validators=[InputRequired(), Length(min=4, max=100)])
-    submit = SubmitField('Register')
-
-class LoginForm(FlaskForm):
-    email = StringField('Email', description="Your school email address", validators=
-[InputRequired(), Email(), Length(max=50)])
-    password = PasswordField('Password', description="Enter your password",
-validators=[InputRequired(), Length(min=4, max=100)])
-    submit = SubmitField('Login')
+    email = EmailField(
+        'Email Address',
+        validators=[
+            DataRequired(message='Email address is required.'),
+            Email(message='Please enter a valid email address.'),
+        ],
+    )
+    password = PasswordField(
+        'Password',
+        validators=[
+            DataRequired(message='Password is required.'),
+        ],
+    )
+    submit = SubmitField('Sign In')

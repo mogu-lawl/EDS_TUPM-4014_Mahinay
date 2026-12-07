@@ -5,6 +5,13 @@ Author: Mahinay, TUPM-26-4014
 
 A Flask web application (extension of Laboratory Activity 10) with animated Sign Up / Sign In / Sign Out pages and a protected research dashboard. A Python pipeline analyzes cloud cover and irradiance shifts on solar power generation and outputs statistics, static graphs, and two playable animations.
 
+## .zip file link: 
+https://drive.google.com/drive/folders/1fE4-eor0TMUnIfhuWLNIcAEd8c2LGkFm?usp=drive_link
+
+## app link:
+https://final-project-app-pi.vercel.app/
+
+
 ## Dataset
 
 - **Name / URL:** Solar Power Generation & Weather Sensor Dataset — Plant `4135001` (`https://www.kaggle.com/datasets/anikannal/solar-power-generation-data?resource=download`)
